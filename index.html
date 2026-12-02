@@ -72,7 +72,7 @@ ol{margin:6px 0 0;padding-left:22px}
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#d62839"/><circle cx="60" cy="150" r="38" fill="#2a9d8f"/><circle cx="165" cy="165" r="18" fill="#e9c46a"/></svg>
 <p class="who">CCS Accompagnement et préparation mentale</p>
 <h1>Ma synthèse : ennéagramme et Big Five</h1>
-<p class="lead">Reportez vos deux résultats. L'ennéagramme dit <strong>pourquoi</strong> vous agissez, le Big Five <strong>comment</strong> vous vous comportez : ensemble, ils donnent une synthèse à discuter en binôme.</p>
+<p class="lead">Reportez vos deux résultats. L'ennéagramme dit <strong>pourquoi</strong> vous agissez, le Big Five <strong>comment</strong> vous vous comportez : ensemble, ils donnent une synthèse de votre profil d'entraîneur.</p>
 <div class="info"><span>2 minutes</span><span>Rien n'est envoyé : tout reste sur cet écran</span></div>
 </section>
 
@@ -100,7 +100,7 @@ ol{margin:6px 0 0;padding-left:22px}
 <button id="reset" type="button">Recommencer</button>
 </div>
 <p id="msg" aria-live="polite"></p>
-<p class="note">Synthèse rédigée pour cette formation. Les liens entre ennéatypes et dimensions du Big Five sont des tendances souvent observées, pas des règles : une « surprise » n'est pas une erreur, c'est une question à explorer. Ni l'un ni l'autre outil n'est un diagnostic ; l'ennéagramme n'a pas de validation scientifique solide.</p>
+<p class="note">Synthèse rédigée pour cette formation. Les liens entre ennéatypes et dimensions du Big Five sont des tendances souvent observées, pas des règles : une « surprise » n'est pas une erreur, c'est une nuance de votre profil. Ni l'un ni l'autre outil n'est un diagnostic ; l'ennéagramme n'a pas de validation scientifique solide.</p>
 </section>
 </main>
 <script>
@@ -152,7 +152,7 @@ function upd(){
  const t=T[ty];
  const rows=Object.keys(D).map(k=>{const b=lv[k],ex=t.x[k];let tag,txt;
   if(ex&&ex===b){tag='<span class="tag t-ok">Confirme</span>';txt=`Attendu chez un ${ty}. Ici, ce comportement sert votre moteur : ${t.o}.`}
-  else if(ex){tag='<span class="tag t-q">Surprise</span>';const cl=close.filter(c=>T[c].x[k]===b);txt=`On l'attendrait ${BL[ex]} chez un ${ty}. Êtes-vous un ${ty} qui s'exprime autrement, ou un autre type ?`+(cl.length?` Votre type proche ${cl[0]} (${T[cl[0]].n}) irait davantage dans ce sens.`:"")+` À explorer en binôme.`}
+  else if(ex){tag='<span class="tag t-q">Surprise</span>';const cl=close.filter(c=>T[c].x[k]===b);txt=`On l'attendrait ${BL[ex]} chez un ${ty}. Vous êtes peut-être un ${ty} qui s'exprime autrement.`+(cl.length?` Votre type proche ${cl[0]} (${T[cl[0]].n}) irait davantage dans ce sens.`:"")+``}
   else{tag='<span class="tag t-f">Votre couleur</span>';txt=`Indépendant de votre type : c'est votre façon personnelle d'être ${ty}.`}
   return {k,b,tag,txt}});
  const conf=rows.filter(r=>r.tag.includes('t-ok')).length,surp=rows.filter(r=>r.tag.includes('t-q')).length;
@@ -176,8 +176,7 @@ function upd(){
 <div class="dim"><strong style="font-size:19px">Mon comportement, vu par le Big Five</strong>${rows.map(r=>`<h4>${D[r.k].n} : ${BL[r.b]} ${r.tag}</h4><p>${D[r.k][r.b][0].toUpperCase()+D[r.k][r.b].slice(1)}. ${r.txt}</p>`).join('')}</div>
 <div class="dim"><strong style="font-size:19px">Mon point de vigilance</strong><p style="margin-top:6px">${vig?`Côté comportement (${D[vig.k].n.toLowerCase()}) : ${vig.txt}.`:"Pas de point extrême dans votre Big Five : votre profil est équilibré."}</p><p style="margin-top:6px">Côté moteur : ${t.v[0].toLowerCase()+t.v.slice(1)}</p></div>
 <div class="dim"><strong style="font-size:19px">Mon levier</strong><p style="margin-top:6px">Ce qui vous aide vraiment à bouger : ${t.l}.</p></div>
-<div class="dim"><strong style="font-size:19px">Mon action</strong><p style="margin-top:6px">Proposition : ${vig?`pour ${vig.txt}, je m'appuie sur ${t.l}.`:`je m'appuie sur ${t.l} pour garder mon équilibre en compétition.`}</p><h4>À vous de la reformuler, avec une situation précise</h4><textarea id="act" aria-label="Mon action" placeholder="Lors de la prochaine compétition, je…"></textarea></div>
-<div class="dim"><strong style="font-size:19px">En binôme (10 minutes)</strong><ol><li>Qu'est-ce qui se confirme entre tes deux résultats ?</li><li>Qu'est-ce qui te surprend ?</li><li>Quelle action concrète en tires-tu pour ton coaching ?</li></ol><p style="margin-top:6px;color:var(--muted)">Celui qui écoute questionne, sans interpréter à la place de l'autre.</p></div>`;
+<div class="dim"><strong style="font-size:19px">Mon action</strong><p style="margin-top:6px">Proposition : ${vig?`pour ${vig.txt}, je m'appuie sur ${t.l}.`:`je m'appuie sur ${t.l} pour garder mon équilibre en compétition.`}</p><h4>À vous de la reformuler, avec une situation précise</h4><textarea id="act" aria-label="Mon action" placeholder="Lors de la prochaine compétition, je…"></textarea></div>`;
  syn=["Ma synthèse : ennéagramme et Big Five",`${ty} · ${t.n}`,""].concat(P.map(x=>x.replace(/<[^>]+>/g,""))).join("\n\n");
 }
 document.getElementById('gen').addEventListener('click',()=>{gen=true;upd();if(syn)document.getElementById('resultats').scrollIntoView({behavior:'smooth'});else document.getElementById('sum').scrollIntoView({behavior:'smooth'})});
