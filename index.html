@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma synthèse : ennéagramme et Big Five</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, clair, bienveillant, comme un carnet d'entraînement
+   IDEA: la fiche de suivi qu'un entraîneur remplit avec son athlète
+   PICTURE: le questionnaire lui-même, puis le profil en cinq jauges
+   COLOUR and TYPE: encre marine, rouge, vert d'eau, or ; Source Serif + Source Sans
+   LAYOUT: une colonne calme, progression collante, résultats en jauges larges */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121c27);--card:light-dark(#eef2f6,#1b2a3a);--ink:light-dark(#1b2a3a,#eef2f6);
+--muted:light-dark(#5b6b7c,#a9b6c4);--line:light-dark(#d7dfe7,#2c3e52);--red:#d62839;--teal:#2a9d8f;--gold:#e9c46a;--blue:#457b9d;--orange:#f4a261}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.hero{background:#1b2a3a;color:#eef2f6;border-radius:18px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.hero .lead{color:#c9d4df}.hero svg{position:absolute;right:-30px;top:-30px;width:220px;height:220px;opacity:.9}
+.hero>*{position:relative}.who{font-weight:700;color:var(--gold);margin:0 0 6px;font-size:15px}
+.info{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:#c9d4df;margin-top:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin:22px 0 8px}
+.track{height:10px;border-radius:6px;background:var(--card);overflow:hidden}.track i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.bar p{margin:0 0 6px;font-weight:600;font-size:15px}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 10px;font-weight:600}.q p span{color:var(--muted);font-weight:400;margin-right:6px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{cursor:pointer}.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.2;background:var(--bg)}
+.scale input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.scale input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.res{margin-top:36px}.dim{background:var(--card);border-radius:14px;padding:18px 20px;margin:12px 0}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.dh strong{font-size:19px}.top{background:#1b2a3a;color:#eef2f6}.top h4{color:#e9c46a}.top .gauge{background:#2c3e52}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mini{background:var(--card);border-radius:14px;padding:14px 16px}.mini b{display:block;font-size:22px}.mini span{font-size:14px;color:var(--muted)}.grp{font-weight:700;margin:18px 0 4px;font-size:15px}.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:6px 0;font-size:15px}.row .gauge{margin:0}.row b{text-align:right;white-space:nowrap}@media(max-width:600px){.grid3{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 3em}.row .gauge{grid-column:1/3;grid-row:2}}.dh b{white-space:nowrap;font-size:19px}
+.gauge{position:relative;height:14px;border-radius:8px;background:var(--bg);margin:10px 0 6px;overflow:hidden}.gauge i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dim h4{margin:12px 0 2px;font-size:15px;color:var(--muted)}.dim p{margin:0}
+.pending{color:var(--muted);font-style:italic}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+#msg{font-size:15px;color:var(--teal);font-weight:600;min-height:1.4em}
+@media(max-width:600px){.scale span{font-size:13px;min-height:52px}.hero svg{width:150px;height:150px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick label{cursor:pointer}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;line-height:1.25}
+.pick span small{color:var(--muted);font-size:13px}
+.pick input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}.pick input:checked+span small{color:#e6f4f2}
+.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.t-ok{background:#2a9d8f;color:#fff}.t-q{background:#e9c46a;color:#1b2a3a}.t-f{background:var(--line);color:var(--ink)}
+textarea{width:100%;margin-top:8px;min-height:90px;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ol{margin:6px 0 0;padding-left:22px}
+@media(max-width:600px){.pick{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.hero,.actions,#msg,h2,.lead,.pick,#b5,.q,.dim:has(textarea#pE),.dim:has(textarea#pB),.bar{display:none!important}#resultats h2,#sum{display:block!important}.dim{break-inside:avoid}textarea{border:none}}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#d62839"/><circle cx="60" cy="150" r="38" fill="#2a9d8f"/><circle cx="165" cy="165" r="18" fill="#e9c46a"/></svg>
+<p class="who">CCS Accompagnement et préparation mentale</p>
+<h1>Ma synthèse : ennéagramme et Big Five</h1>
+<p class="lead">Reportez vos deux résultats. L'ennéagramme dit <strong>pourquoi</strong> vous agissez, le Big Five <strong>comment</strong> vous vous comportez : ensemble, ils donnent une synthèse à discuter en binôme.</p>
+<div class="info"><span>2 minutes</span><span>Rien n'est envoyé : tout reste sur cet écran</span></div>
+</section>
+
+<h2 style="margin-top:28px">Collez vos deux résultats</h2>
+<p class="lead">Dans chaque test, appuyez sur « Copier mes résultats », puis collez le texte dans la case correspondante. Les cases plus bas se remplissent toutes seules.</p>
+<div class="dim"><strong>Mes résultats ennéagramme</strong><textarea id="pE" aria-label="Coller mes résultats ennéagramme" placeholder="Collez ici le texte copié depuis le test ennéagramme"></textarea><p class="pending" id="okE">En attente.</p></div>
+<div class="dim"><strong>Mes résultats Big Five</strong><textarea id="pB" aria-label="Coller mes résultats Big Five" placeholder="Collez ici le texte copié depuis le test Big Five"></textarea><p class="pending" id="okB">En attente.</p></div>
+<p class="lead" style="margin-top:18px">Vous pouvez aussi vérifier ou corriger à la main :</p>
+<h2 style="margin-top:12px">1. Mon ennéatype</h2>
+<p class="lead">Le type qui ressort en premier dans votre test ennéagramme.</p>
+<div class="pick" id="types"></div>
+
+<h2 style="margin-top:28px">2. Mes résultats Big Five</h2>
+<p class="lead">Pour chaque dimension, le niveau affiché dans votre test : plutôt bas, intermédiaire ou plutôt élevé.</p>
+<div id="b5"></div>
+
+<div class="actions" style="margin-top:28px"><button class="main" id="gen" type="button" style="font-size:19px;padding:14px 26px">Générer ma synthèse</button></div>
+<section class="res" id="resultats">
+<h2>Ma synthèse</h2>
+<p class="lead" id="sum">Complétez les deux parties ci-dessus : la synthèse s'affiche ici.</p>
+<div id="out"></div>
+<div class="actions">
+<button class="main" id="copy" type="button">Copier ma synthèse</button>
+<button id="print" type="button">Imprimer ou enregistrer en PDF</button>
+<button id="reset" type="button">Recommencer</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+<p class="note">Synthèse rédigée pour cette formation. Les liens entre ennéatypes et dimensions du Big Five sont des tendances souvent observées, pas des règles : une « surprise » n'est pas une erreur, c'est une question à explorer. Ni l'un ni l'autre outil n'est un diagnostic ; l'ennéagramme n'a pas de validation scientifique solide.</p>
+</section>
+</main>
+<script>
+{
+const T={
+1:{n:"Le Perfectionniste",o:"bien faire, s'améliorer",s:"Rigueur, exigence, sens du détail : vous montrez l'exemple.",v:"Valoriser autant que vous corrigez, accepter le « suffisamment bien ».",l:"un cadre clair, et le droit au « suffisamment bien »",x:{C:"H"}},
+2:{n:"L'Altruiste",o:"aider, être utile aux autres",s:"Attention à chacun, disponibilité, climat chaleureux.",v:"Ne pas vous oublier, oser recadrer.",l:"la question « et moi, de quoi ai-je besoin ? »",x:{A:"H",E:"H"}},
+3:{n:"Le Battant",o:"réussir, être efficace",s:"Énergie, objectifs clairs : vous faites avancer le groupe.",v:"Ne pas faire passer la performance avant la personne.",l:"des objectifs de progrès, pas seulement de résultat",x:{E:"H",C:"H",N:"L"}},
+4:{n:"Le Romantique",o:"être authentique, donner du sens",s:"Créativité, profondeur, compréhension fine des émotions.",v:"Votre humeur se transmet ; attention à la comparaison.",l:"mettre des mots sur ce que vous vivez et lui donner du sens",x:{N:"H",O:"H"}},
+5:{n:"L'Observateur",o:"comprendre le monde",s:"Analyse, expertise, calme : vos choix sont réfléchis.",v:"Partager davantage, ne pas sur-analyser au lieu d'agir.",l:"du temps pour analyser, puis une décision partagée avec le staff",x:{E:"L",O:"H"}},
+6:{n:"Le Loyal",o:"être en sécurité, être loyal",s:"Anticipation, fiabilité, sens du collectif.",v:"Le doute et le scénario du pire ; faire confiance à vos décisions.",l:"des scénarios préparés et un staff sur qui compter",x:{N:"H"}},
+7:{n:"L'Épicurien",o:"profiter, ouvrir des possibles",s:"Enthousiasme, créativité, vous savez dédramatiser.",v:"La dispersion ; tenir les routines dans les moments difficiles.",l:"un seul plan prioritaire, avec de la variété à l'intérieur",x:{E:"H",O:"H",C:"L"}},
+8:{n:"Le Chef",o:"être fort, faire régner la justice",s:"Leadership, décision : vous protégez votre groupe.",v:"La dureté ; laisser de la place aux autres.",l:"des responsabilités concrètes et une parole franche",x:{A:"L",E:"H"}},
+9:{n:"Le Médiateur",o:"préserver la paix et l'harmonie",s:"Écoute, médiation : vous apaisez le groupe.",v:"Ne pas éviter les conflits nécessaires ni repousser les décisions.",l:"poser votre position en premier, avant d'écouter celle des autres",x:{A:"H"}}
+};
+const D={
+E:{n:"Extraversion",L:"présence calme, qualité d'écoute",M:"à l'aise pour animer comme pour se retirer",H:"vous créez de l'élan et de l'ambiance",vL:"aller vers chaque athlète et montrer votre énergie quand le groupe en a besoin",vH:"laisser de la place aux plus réservés et ne pas occuper toute la parole"},
+A:{n:"Agréabilité",L:"franchise, vous tenez le cadre",M:"coopérer ou vous affirmer selon les moments",H:"écoute et confiance, vous êtes un ciment pour le groupe",vL:"soigner la façon de dire et valoriser autant que vous recadrez",vH:"oser recadrer et ne pas éviter les conflits nécessaires"},
+C:{n:"Conscienciosité",L:"souplesse, vous vous adaptez vite à l'imprévu",M:"organisé sans être rigide",H:"rigueur et planification, vos athlètes savent où ils vont",vL:"structurer le plan et tenir le suivi dans la durée",vH:"éviter la rigidité et laisser de la place à l'initiative"},
+N:{n:"Sensibilité émotionnelle",L:"calme sous pression, vous rassurez en compétition",M:"vous ressentez la pression sans être débordé",H:"grande sensibilité aux enjeux et aux signaux faibles",vL:"ne pas sous-estimer le stress de vos athlètes",vH:"réguler votre propre stress avant et pendant la compétition, car il se transmet"},
+O:{n:"Ouverture",L:"constance, méthodes éprouvées",M:"ouvert aux nouveautés quand elles sont utiles",H:"curiosité et créativité dans vos séances",vL:"rester ouvert aux nouvelles approches et aux idées de vos athlètes",vH:"ne pas tout changer trop souvent : vos athlètes ont besoin de repères"}
+};
+const BL={L:"plutôt bas",M:"intermédiaire",H:"plutôt élevé"};
+const ORDER=["N:H","A:L","C:L","A:H","E:H","C:H","E:L","O:H","O:L","N:L"];
+let ty=null;const lv={};
+document.getElementById('types').innerHTML=Object.keys(T).map(k=>`<label><input type="radio" name="ty" value="${k}"><span><b>${k} · ${T[k].n}</b><small>${T[k].o}</small></span></label>`).join('');
+document.getElementById('b5').innerHTML=Object.keys(D).map(k=>`<div class="q" role="radiogroup" aria-labelledby="d${k}"><p id="d${k}">${D[k].n}</p><div class="pick three">${["L","M","H"].map(b=>`<label><input type="radio" name="b${k}" value="${b}"><span>${BL[b]}</span></label>`).join('')}</div></div>`).join('');
+document.addEventListener('change',e=>{const t=e.target;if(t.name==="ty"){ty=+t.value;}else if(t.name&&t.name[0]==="b")lv[t.name.slice(1)]=t.value;else return;upd()});
+let close=[],gen=false;
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const setR=(name,val)=>{const i=document.querySelector(`input[name="${name}"][value="${val}"]`);if(i)i.checked=true};
+document.getElementById('pE').addEventListener('input',e=>{const t=e.target.value,ok=document.getElementById('okE');
+ const m=t.match(/Type\s*([1-9])\s*\(/)||t.match(/enn[ée]atype[^0-9]*([1-9])/i);
+ const c=t.match(/proches\s*:\s*([1-9])\s*et\s*([1-9])/i);close=c?[+c[1],+c[2]]:[];
+ if(m){ty=+m[1];setR('ty',ty);ok.textContent=`Reconnu : type ${ty} · ${T[ty].n}`+(close.length?` (types proches ${close[0]} et ${close[1]})`:"")+".";ok.style.color="var(--teal)"}
+ else{ok.textContent=t.trim()?"Je ne trouve pas l'ennéatype : vérifiez que vous avez collé tout le texte, ou cochez votre type plus bas.":"En attente.";ok.style.color=""}
+ upd()});
+document.getElementById('pB').addEventListener('input',e=>{const t=norm(e.target.value),ok=document.getElementById('okB');let n=0;
+ for(const k in D){const re=new RegExp(norm(D[k].n)+"\\s*:\\s*([0-9]+(?:[.,][0-9]+)?)");const m=t.match(re);
+  if(m){const v=parseFloat(m[1].replace(',','.'));const b=v<2.5?"L":v<3.6?"M":"H";lv[k]=b;setR('b'+k,b);n++}}
+ ok.textContent=n?`${n} dimension(s) sur 5 reconnue(s).`+(n<5?" Complétez les autres plus bas.":""):(t.trim()?"Je ne trouve pas les scores : vérifiez que vous avez collé tout le texte, ou cochez vos niveaux plus bas.":"En attente.");
+ ok.style.color=n===5?"var(--teal)":"";upd()});
+let syn="";
+function upd(){
+ const out=document.getElementById('out'),sum=document.getElementById('sum');
+ const miss=Object.keys(D).filter(k=>!lv[k]).length+(ty?0:1);
+ if(miss){sum.textContent=`Encore ${miss} élément(s) à renseigner : la synthèse s'affiche ici.`;out.innerHTML="";syn="";return}
+ if(!gen){sum.textContent="Tout est prêt : appuyez sur « Générer ma synthèse ».";out.innerHTML="";syn="";return}
+ const t=T[ty];
+ const rows=Object.keys(D).map(k=>{const b=lv[k],ex=t.x[k];let tag,txt;
+  if(ex&&ex===b){tag='<span class="tag t-ok">Confirme</span>';txt=`Attendu chez un ${ty}. Ici, ce comportement sert votre moteur : ${t.o}.`}
+  else if(ex){tag='<span class="tag t-q">Surprise</span>';const cl=close.filter(c=>T[c].x[k]===b);txt=`On l'attendrait ${BL[ex]} chez un ${ty}. Êtes-vous un ${ty} qui s'exprime autrement, ou un autre type ?`+(cl.length?` Votre type proche ${cl[0]} (${T[cl[0]].n}) irait davantage dans ce sens.`:"")+` À explorer en binôme.`}
+  else{tag='<span class="tag t-f">Votre couleur</span>';txt=`Indépendant de votre type : c'est votre façon personnelle d'être ${ty}.`}
+  return {k,b,tag,txt}});
+ const conf=rows.filter(r=>r.tag.includes('t-ok')).length,surp=rows.filter(r=>r.tag.includes('t-q')).length;
+ const vk=ORDER.map(s=>s.split(':')).find(([k,b])=>lv[k]===b);
+ const vig=vk?{k:vk[0],txt:D[vk[0]]["v"+vk[1]]}:null;
+ sum.textContent=surp?(conf?`Vos deux grilles se rejoignent sur ${conf} point${conf>1?'s':''} et vous surprennent sur ${surp} : de bonnes questions pour l'échange.`:`Vos deux grilles vous surprennent sur ${surp} point${surp>1?'s':''} : de bonnes questions pour l'échange.`):`Vos deux grilles vont dans le même sens : le Big Five confirme votre hypothèse ennéagramme.`;
+ const lc=x=>x[0].toLowerCase()+x.slice(1),BF={L:"plutôt basse",M:"intermédiaire",H:"plutôt élevée"};
+ const lst=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];
+ const ok=rows.filter(r=>r.tag.includes('t-ok')),su=rows.filter(r=>r.tag.includes('t-q')),fr=rows.filter(r=>r.tag.includes('t-f'));
+ const P=[];
+ P.push(`Votre ennéatype est le ${ty}, ${t.n}. Ce qui vous pousse à agir, c'est ${t.o}. Comme entraîneur, cela se voit dans votre force : ${lc(t.s)}`);
+ let p2=[];
+ if(ok.length)p2.push(`Votre Big Five confirme ce moteur : ${lst(ok.map(r=>`votre ${D[r.k].n.toLowerCase()} est ${BF[r.b]} (${D[r.k][r.b]})`))}.`);
+ su.forEach(r=>{const cl=close.filter(c=>T[c].x[r.k]===r.b);p2.push(`Un point vous distingue d'un ${ty} « classique » : votre ${D[r.k].n.toLowerCase()} est ${BF[r.b]} (${D[r.k][r.b]}).`+(cl.length?` Cela vous rapproche de votre type proche ${cl[0]}, ${T[cl[0]].n}.`:""))});
+ if(fr.length)p2.push(`Ce qui vous est propre : ${lst(fr.map(r=>`une ${D[r.k].n.toLowerCase()} ${BF[r.b]} (${D[r.k][r.b]})`))}.`);
+ P.push(p2.join(" "));
+ P.push(vig?`Votre point de vigilance : ${vig.txt}. Côté moteur, pensez aussi à ceci : ${lc(t.v)}`:`Votre Big Five est équilibré, sans point extrême. Côté moteur, votre point de vigilance : ${lc(t.v)}`);
+ P.push(`Pour progresser, appuyez-vous sur ce qui vous fait vraiment bouger : ${t.l}.`+(vig?` Par exemple : pour ${vig.txt}, préparez à l'avance comment vous utiliserez ce levier lors de la prochaine compétition.`:""));
+ const story=`<div class="dim top story"><div class="dh"><strong>Ma synthèse · ${ty} ${t.n}</strong></div><div style="margin-top:10px">${P.map(x=>`<p>${x}</p>`).join("")}</div></div><h3 style="margin:26px 0 4px">Le détail</h3>`;
+ out.innerHTML=story+`<div class="dim"><div class="dh"><strong>Mon moteur · ${ty} ${t.n}</strong></div><h4>Ce qui me pousse à agir</h4><p>${t.o[0].toUpperCase()+t.o.slice(1)}.</p><h4>Ma force d'entraîneur</h4><p>${t.s}</p></div>
+<div class="dim"><strong style="font-size:19px">Mon comportement, vu par le Big Five</strong>${rows.map(r=>`<h4>${D[r.k].n} : ${BL[r.b]} ${r.tag}</h4><p>${D[r.k][r.b][0].toUpperCase()+D[r.k][r.b].slice(1)}. ${r.txt}</p>`).join('')}</div>
+<div class="dim"><strong style="font-size:19px">Mon point de vigilance</strong><p style="margin-top:6px">${vig?`Côté comportement (${D[vig.k].n.toLowerCase()}) : ${vig.txt}.`:"Pas de point extrême dans votre Big Five : votre profil est équilibré."}</p><p style="margin-top:6px">Côté moteur : ${t.v[0].toLowerCase()+t.v.slice(1)}</p></div>
+<div class="dim"><strong style="font-size:19px">Mon levier</strong><p style="margin-top:6px">Ce qui vous aide vraiment à bouger : ${t.l}.</p></div>
+<div class="dim"><strong style="font-size:19px">Mon action</strong><p style="margin-top:6px">Proposition : ${vig?`pour ${vig.txt}, je m'appuie sur ${t.l}.`:`je m'appuie sur ${t.l} pour garder mon équilibre en compétition.`}</p><h4>À vous de la reformuler, avec une situation précise</h4><textarea id="act" aria-label="Mon action" placeholder="Lors de la prochaine compétition, je…"></textarea></div>
+<div class="dim"><strong style="font-size:19px">En binôme (10 minutes)</strong><ol><li>Qu'est-ce qui se confirme entre tes deux résultats ?</li><li>Qu'est-ce qui te surprend ?</li><li>Quelle action concrète en tires-tu pour ton coaching ?</li></ol><p style="margin-top:6px;color:var(--muted)">Celui qui écoute questionne, sans interpréter à la place de l'autre.</p></div>`;
+ syn=["Ma synthèse : ennéagramme et Big Five",`${ty} · ${t.n}`,""].concat(P.map(x=>x.replace(/<[^>]+>/g,""))).join("\n\n");
+}
+document.getElementById('gen').addEventListener('click',()=>{gen=true;upd();if(syn)document.getElementById('resultats').scrollIntoView({behavior:'smooth'});else document.getElementById('sum').scrollIntoView({behavior:'smooth'})});
+document.getElementById('print').addEventListener('click',()=>{if(syn)print()});
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+ if(!syn){msg.textContent="Complétez d'abord les deux parties.";return}
+ const a=document.getElementById('act');const txt=syn+(a&&a.value.trim()?"\nMon action : "+a.value.trim():"");
+ try{await navigator.clipboard.writeText(txt);msg.textContent="Synthèse copiée : vous pouvez la coller dans un message ou un document."}catch(e){msg.textContent="La copie n'est pas disponible ici : notez votre synthèse à la main."}});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(i=>i.checked=false);document.querySelectorAll('#pE,#pB').forEach(a=>a.value='');close=[];['okE','okB'].forEach(i=>{const o=document.getElementById(i);o.textContent='En attente.';o.style.color=''});ty=null;gen=false;for(const k in lv)delete lv[k];msg.textContent="";upd();scrollTo(0,0)});
+upd();
+}
+</script>
+</body>
+</html>
